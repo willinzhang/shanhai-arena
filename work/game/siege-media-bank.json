@@ -1,0 +1,943 @@
+[
+  {
+    "id": "siege-media-en3-listenPicture",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🐰",
+    "script": [
+      "A rabbit."
+    ],
+    "choices": [
+      "🐱",
+      "🐰",
+      "🐶",
+      "🐢"
+    ],
+    "choiceLabels": [
+      "猫",
+      "兔子",
+      "狗",
+      "乌龟"
+    ],
+    "answerIndex": 1,
+    "audio": "siege-media-en3-listenPicture.mp3"
+  },
+  {
+    "id": "siege-media-en4-listenPicture",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "☂️",
+    "script": [
+      "An umbrella."
+    ],
+    "choices": [
+      "🧢",
+      "🕶️",
+      "🧤",
+      "☂️"
+    ],
+    "choiceLabels": [
+      "鸭舌帽",
+      "太阳镜",
+      "手套",
+      "雨伞"
+    ],
+    "answerIndex": 3,
+    "audio": "siege-media-en4-listenPicture.mp3"
+  },
+  {
+    "id": "siege-media-en5-listenPicture",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🎻",
+    "script": [
+      "A violin."
+    ],
+    "choices": [
+      "🎹",
+      "🥁",
+      "🎻",
+      "🎺"
+    ],
+    "choiceLabels": [
+      "钢琴",
+      "鼓",
+      "小提琴",
+      "小号"
+    ],
+    "answerIndex": 2,
+    "audio": "siege-media-en5-listenPicture.mp3"
+  },
+  {
+    "id": "siege-media-en6-listenPicture",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "⛴️",
+    "script": [
+      "A ferry."
+    ],
+    "choices": [
+      "⛴️",
+      "🚂",
+      "🚕",
+      "🚁"
+    ],
+    "choiceLabels": [
+      "渡船",
+      "火车",
+      "出租车",
+      "直升机"
+    ],
+    "answerIndex": 0,
+    "audio": "siege-media-en6-listenPicture.mp3"
+  },
+  {
+    "id": "siege-media-en7-listenPicture",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🧭",
+    "script": [
+      "A compass."
+    ],
+    "choices": [
+      "🔭",
+      "🧭",
+      "🔬",
+      "⏱️"
+    ],
+    "choiceLabels": [
+      "望远镜",
+      "指南针",
+      "显微镜",
+      "秒表"
+    ],
+    "answerIndex": 1,
+    "audio": "siege-media-en7-listenPicture.mp3"
+  },
+  {
+    "id": "siege-media-en3-listenDialogue",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "Ben 的铅笔是什么颜色？",
+    "answer": "Green",
+    "script": [
+      "Is this blue pencil yours, Ben?",
+      "No. My pencil is green."
+    ],
+    "choices": [
+      "Red",
+      "Blue",
+      "Green",
+      "Yellow"
+    ],
+    "answerIndex": 2,
+    "audio": "siege-media-en3-listenDialogue.mp3"
+  },
+  {
+    "id": "siege-media-en4-listenDialogue",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "他们星期几上音乐课？",
+    "answer": "Friday",
+    "script": [
+      "Do we have music on Monday?",
+      "No, our music class is on Friday."
+    ],
+    "choices": [
+      "Friday",
+      "Monday",
+      "Tuesday",
+      "Sunday"
+    ],
+    "answerIndex": 0,
+    "audio": "siege-media-en4-listenDialogue.mp3"
+  },
+  {
+    "id": "siege-media-en5-listenDialogue",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "他们约好几点见面？",
+    "answer": "11:30",
+    "script": [
+      "Shall we meet at the library at ten?",
+      "It opens at eleven. Let us meet there at half past eleven."
+    ],
+    "choices": [
+      "10:00",
+      "10:30",
+      "11:00",
+      "11:30"
+    ],
+    "answerIndex": 3,
+    "audio": "siege-media-en5-listenDialogue.mp3"
+  },
+  {
+    "id": "siege-media-en6-listenDialogue",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "说话人昨天最终怎样去博物馆？",
+    "answer": "By bike",
+    "script": [
+      "Did you take the bus to the museum yesterday?",
+      "I planned to, but the weather was fine, so I rode my bike."
+    ],
+    "choices": [
+      "By bus",
+      "By bike",
+      "On foot",
+      "By train"
+    ],
+    "answerIndex": 1,
+    "audio": "siege-media-en6-listenDialogue.mp3"
+  },
+  {
+    "id": "siege-media-en7-listenDialogue",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "他们决定先做什么？",
+    "answer": "Finish the poster",
+    "script": [
+      "Can we finish the poster after the game?",
+      "The hall closes at five. If we finish it now, we can still watch the second half.",
+      "Good idea. I will get the markers."
+    ],
+    "choices": [
+      "Watch the whole game",
+      "Close the hall",
+      "Finish the poster",
+      "Buy tickets"
+    ],
+    "answerIndex": 2,
+    "audio": "siege-media-en7-listenDialogue.mp3"
+  },
+  {
+    "id": "siege-media-en3-oral",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "用英语介绍你喜欢的一种动物，并说出它的一种颜色。",
+    "answer": "I like rabbits. My rabbit is white.",
+    "rubric": [
+      {
+        "label": "说出喜欢的动物",
+        "terms": [
+          "rabbit",
+          "cat",
+          "dog",
+          "bird",
+          "other animal"
+        ]
+      },
+      {
+        "label": "用英语说出一种颜色",
+        "terms": [
+          "white",
+          "black",
+          "brown",
+          "other color"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en4-oral",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "你的同桌想借橡皮。用英语表示同意，并把橡皮递给对方。",
+    "answer": "Sure. Here you are.",
+    "rubric": [
+      {
+        "label": "表示同意借出橡皮",
+        "terms": [
+          "sure",
+          "of course",
+          "yes"
+        ]
+      },
+      {
+        "label": "递给对方",
+        "terms": [
+          "here you are",
+          "here it is",
+          "take it"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en5-oral",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "用英语说说上周末你做了什么、和谁一起做的。",
+    "answer": "I played basketball with my sister last weekend.",
+    "rubric": [
+      {
+        "label": "说明上周末做的一件事",
+        "terms": [
+          "played",
+          "visited",
+          "went",
+          "other past activity"
+        ]
+      },
+      {
+        "label": "说明同行的人",
+        "terms": [
+          "with my family",
+          "my friend and I",
+          "other companion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en6-oral",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "用英语邀请朋友星期日参加一项活动，并说清见面时间。",
+    "answer": "Would you like to play football on Sunday? Let us meet at ten.",
+    "rubric": [
+      {
+        "label": "邀请参加活动",
+        "terms": [
+          "would you like",
+          "let us",
+          "do you want"
+        ]
+      },
+      {
+        "label": "说明星期日",
+        "terms": [
+          "Sunday",
+          "this Sunday"
+        ]
+      },
+      {
+        "label": "说明见面时间",
+        "terms": [
+          "at ten",
+          "after lunch",
+          "other time of day"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en7-oral",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "小组项目遇上了时间冲突。用英语提出一个解决办法，并说明这样安排的理由。",
+    "answer": "We could meet online after dinner because everyone is free then.",
+    "rubric": [
+      {
+        "label": "提出能解决时间冲突的办法",
+        "terms": [
+          "meet online",
+          "change the time",
+          "divide the work"
+        ]
+      },
+      {
+        "label": "说明与安排有关的理由",
+        "terms": [
+          "everyone is free",
+          "saves time",
+          "other relevant reason"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-zh3-readAloud",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "请朗读下面的句子。",
+    "answer": "阳光照进教室，小鸟在窗外唱歌。",
+    "passage": "阳光照进教室，小鸟在窗外唱歌。"
+  },
+  {
+    "id": "siege-media-zh4-readAloud",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "请朗读下面的句子。",
+    "answer": "清晨，薄雾还没散去，河边的柳树已经醒了。",
+    "passage": "清晨，薄雾还没散去，河边的柳树已经醒了。"
+  },
+  {
+    "id": "siege-media-zh5-readAloud",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "请连贯地朗读下面这段话。",
+    "answer": "风从稻田上吹过，一层层金色的波浪便追着向远处跑去。",
+    "passage": "风从稻田上吹过，一层层金色的波浪便追着向远处跑去。"
+  },
+  {
+    "id": "siege-media-zh6-readAloud",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "请连贯地朗读下面这段话。",
+    "answer": "船慢慢靠岸。爷爷收起船桨，指着水面，让我看那条逆流而上的小鱼。",
+    "passage": "船慢慢靠岸。爷爷收起船桨，指着水面，让我看那条逆流而上的小鱼。"
+  },
+  {
+    "id": "siege-media-zh7-readAloud",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "请连贯地朗读下面这段话。",
+    "answer": "走出展厅时，我仍在想，眼前这件小小的器物，究竟经历过多少双手的打磨。",
+    "passage": "走出展厅时，我仍在想，眼前这件小小的器物，究竟经历过多少双手的打磨。"
+  },
+  {
+    "id": "siege-media-zh3-recite",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "三年级",
+    "unit": "积累背诵",
+    "prompt": "背出李白《望天门山》中紧接“两岸青山相对出”的下一句。",
+    "answer": "孤帆一片日边来。"
+  },
+  {
+    "id": "siege-media-zh4-recite",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "四年级",
+    "unit": "积累背诵",
+    "prompt": "背出苏轼《题西林壁》的后两句。",
+    "answer": "不识庐山真面目，只缘身在此山中。"
+  },
+  {
+    "id": "siege-media-zh5-recite",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "五年级",
+    "unit": "积累背诵",
+    "prompt": "背出张继《枫桥夜泊》中写寒山寺夜半钟声的两句。",
+    "answer": "姑苏城外寒山寺，夜半钟声到客船。"
+  },
+  {
+    "id": "siege-media-zh6-recite",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "六年级",
+    "unit": "积累背诵",
+    "prompt": "背出王安石《书湖阴先生壁》中描写水和山的后两句。",
+    "answer": "一水护田将绿绕，两山排闼送青来。"
+  },
+  {
+    "id": "siege-media-zh7-recite",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "七年级",
+    "unit": "积累背诵",
+    "prompt": "背出王湾《次北固山下》写残夜和旧年交替的两句。",
+    "answer": "海日生残夜，江春入旧年。"
+  },
+  {
+    "id": "siege-media-en3-listenPicture-b",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🍎",
+    "script": [
+      "An apple."
+    ],
+    "choices": [
+      "🍇",
+      "🍊",
+      "🍌",
+      "🍎"
+    ],
+    "choiceLabels": [
+      "葡萄",
+      "橙子",
+      "香蕉",
+      "苹果"
+    ],
+    "answerIndex": 3,
+    "audio": "siege-media-en3-listenPicture-b.mp3"
+  },
+  {
+    "id": "siege-media-en4-listenPicture-b",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🧣",
+    "script": [
+      "A scarf."
+    ],
+    "choices": [
+      "🧣",
+      "🧦",
+      "👒",
+      "👟"
+    ],
+    "choiceLabels": [
+      "围巾",
+      "袜子",
+      "帽子",
+      "运动鞋"
+    ],
+    "answerIndex": 0,
+    "audio": "siege-media-en4-listenPicture-b.mp3"
+  },
+  {
+    "id": "siege-media-en5-listenPicture-b",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🔬",
+    "script": [
+      "A microscope."
+    ],
+    "choices": [
+      "🔬",
+      "🔭",
+      "📷",
+      "⏰"
+    ],
+    "choiceLabels": [
+      "显微镜",
+      "望远镜",
+      "相机",
+      "闹钟"
+    ],
+    "answerIndex": 0,
+    "audio": "siege-media-en5-listenPicture-b.mp3"
+  },
+  {
+    "id": "siege-media-en6-listenPicture-b",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "⛺",
+    "script": [
+      "A camping tent."
+    ],
+    "choices": [
+      "🪁",
+      "🚲",
+      "⛺",
+      "🗼"
+    ],
+    "choiceLabels": [
+      "风筝",
+      "自行车",
+      "帐篷",
+      "高塔"
+    ],
+    "answerIndex": 2,
+    "audio": "siege-media-en6-listenPicture-b.mp3"
+  },
+  {
+    "id": "siege-media-en7-listenPicture-b",
+    "type": "listenPicture",
+    "subject": "英语",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "听英语词语，选择对应的图片。",
+    "answer": "🛰️",
+    "script": [
+      "A satellite."
+    ],
+    "choices": [
+      "🚁",
+      "🛰️",
+      "🚀",
+      "✈️"
+    ],
+    "choiceLabels": [
+      "直升机",
+      "卫星",
+      "火箭",
+      "飞机"
+    ],
+    "answerIndex": 1,
+    "audio": "siege-media-en7-listenPicture-b.mp3"
+  },
+  {
+    "id": "siege-media-en3-listenDialogue-b",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "Lucy 养了几只猫？",
+    "answer": "Two",
+    "script": [
+      "How many cats do you have, Lucy?",
+      "Two cats. I have a dog, too."
+    ],
+    "choices": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answerIndex": 1,
+    "audio": "siege-media-en3-listenDialogue-b.mp3"
+  },
+  {
+    "id": "siege-media-en4-listenDialogue-b",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "说话人今天午餐想吃什么？",
+    "answer": "Noodles",
+    "script": [
+      "What would you like for lunch, rice or noodles?",
+      "Noodles, please. I had rice yesterday."
+    ],
+    "choices": [
+      "Bread",
+      "Rice",
+      "Soup",
+      "Noodles"
+    ],
+    "answerIndex": 3,
+    "audio": "siege-media-en4-listenDialogue-b.mp3"
+  },
+  {
+    "id": "siege-media-en5-listenDialogue-b",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "地图在哪里？",
+    "answer": "Under the notebook",
+    "script": [
+      "Did you put the map in my bag?",
+      "No. I left it under the blue notebook on the desk."
+    ],
+    "choices": [
+      "In the bag",
+      "Under the chair",
+      "Under the notebook",
+      "Beside the window"
+    ],
+    "answerIndex": 2,
+    "audio": "siege-media-en5-listenDialogue-b.mp3"
+  },
+  {
+    "id": "siege-media-en6-listenDialogue-b",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "他们打算从哪里拿尺子？",
+    "answer": "The front desk",
+    "script": [
+      "Could I borrow your ruler for the art project?",
+      "I left mine at home. There is a spare one on the front desk.",
+      "Great. I will use that one."
+    ],
+    "choices": [
+      "The front desk",
+      "The art room",
+      "A bag at home",
+      "The school shop"
+    ],
+    "answerIndex": 0,
+    "audio": "siege-media-en6-listenDialogue-b.mp3"
+  },
+  {
+    "id": "siege-media-en7-listenDialogue-b",
+    "type": "listenDialogue",
+    "subject": "英语",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "参观后，说话人对图书馆有什么看法？",
+    "answer": "It was better than expected.",
+    "script": [
+      "How was the library tour?",
+      "I expected it to be boring, but the old maps were amazing. I want to go back."
+    ],
+    "choices": [
+      "It needs more books.",
+      "It was worse than expected.",
+      "It was better than expected.",
+      "It was too noisy."
+    ],
+    "answerIndex": 2,
+    "audio": "siege-media-en7-listenDialogue-b.mp3"
+  },
+  {
+    "id": "siege-media-en3-oral-b",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "用英语向新同学打招呼，并告诉对方你的名字或一个英文名。",
+    "answer": "Hello! My name is Lily.",
+    "rubric": [
+      {
+        "label": "用英语问好",
+        "terms": [
+          "hello",
+          "hi",
+          "good morning"
+        ]
+      },
+      {
+        "label": "用英语介绍名字",
+        "terms": [
+          "my name is",
+          "I am",
+          "call me"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en4-oral-b",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "用英语告诉老师，你想借一本书，并表示感谢。",
+    "answer": "May I borrow a book, please? Thank you.",
+    "rubric": [
+      {
+        "label": "提出借书请求",
+        "terms": [
+          "may I borrow a book",
+          "can I have a book"
+        ]
+      },
+      {
+        "label": "向老师致谢",
+        "terms": [
+          "thank you",
+          "thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en5-oral-b",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "同学问你怎样上学。用英语说出一种交通方式，再说明选择它的原因。",
+    "answer": "I walk to school because my home is near the school.",
+    "rubric": [
+      {
+        "label": "说明怎样上学",
+        "terms": [
+          "walk",
+          "by bus",
+          "by bike",
+          "other mode of travel"
+        ]
+      },
+      {
+        "label": "给出相关理由",
+        "terms": [
+          "near",
+          "quick",
+          "other relevant reason"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en6-oral-b",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "你昨天没有参加小组活动。用英语表示歉意，再说明当时的原因。",
+    "answer": "I am sorry I missed the activity yesterday. I had a fever.",
+    "rubric": [
+      {
+        "label": "表达歉意",
+        "terms": [
+          "sorry",
+          "apologize"
+        ]
+      },
+      {
+        "label": "说明昨天缺席的原因",
+        "terms": [
+          "was ill",
+          "had a fever",
+          "other relevant reason"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-en7-oral-b",
+    "type": "oral",
+    "subject": "英语",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "用英语向朋友推荐一项课后活动，再结合朋友的兴趣说明为什么适合他。",
+    "answer": "Try the art club. You enjoy drawing, and you can learn to paint there.",
+    "rubric": [
+      {
+        "label": "推荐具体活动",
+        "terms": [
+          "art club",
+          "play football",
+          "other activity"
+        ]
+      },
+      {
+        "label": "理由与朋友的兴趣相符",
+        "terms": [
+          "enjoy drawing",
+          "like sports",
+          "other matching interest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "siege-media-zh3-readAloud-b",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "三年级",
+    "unit": "听说训练",
+    "prompt": "请朗读下面的句子。",
+    "answer": "小船轻轻摇晃，两只白鹅慢慢游过桥洞。",
+    "passage": "小船轻轻摇晃，两只白鹅慢慢游过桥洞。"
+  },
+  {
+    "id": "siege-media-zh4-readAloud-b",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "四年级",
+    "unit": "听说训练",
+    "prompt": "请朗读下面的句子。",
+    "answer": "一阵风吹来，竹林沙沙作响，像是谁在悄悄说话。",
+    "passage": "一阵风吹来，竹林沙沙作响，像是谁在悄悄说话。"
+  },
+  {
+    "id": "siege-media-zh5-readAloud-b",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "五年级",
+    "unit": "听说训练",
+    "prompt": "请连贯地朗读下面这段话。",
+    "answer": "夕阳把院墙染成了橙色。妹妹蹲在树下，数着蚂蚁搬走的面包屑。",
+    "passage": "夕阳把院墙染成了橙色。妹妹蹲在树下，数着蚂蚁搬走的面包屑。"
+  },
+  {
+    "id": "siege-media-zh6-readAloud-b",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "六年级",
+    "unit": "听说训练",
+    "prompt": "请连贯地朗读下面这段话。",
+    "answer": "走过一道窄窄的石门，眼前忽然亮了起来。满池的荷叶挨挨挤挤，一直铺到对岸。",
+    "passage": "走过一道窄窄的石门，眼前忽然亮了起来。满池的荷叶挨挨挤挤，一直铺到对岸。"
+  },
+  {
+    "id": "siege-media-zh7-readAloud-b",
+    "type": "readAloud",
+    "subject": "语文",
+    "grade": "七年级",
+    "unit": "听说训练",
+    "prompt": "请连贯地朗读下面这段话。",
+    "answer": "读完这封信，我才明白，奶奶把那些普通的日子写得如此细致，是希望远方的孩子也能感到家的温暖。",
+    "passage": "读完这封信，我才明白，奶奶把那些普通的日子写得如此细致，是希望远方的孩子也能感到家的温暖。"
+  },
+  {
+    "id": "siege-media-zh3-recite-b",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "三年级",
+    "unit": "积累背诵",
+    "prompt": "背出杜牧《山行》中紧接“停车坐爱枫林晚”的下一句。",
+    "answer": "霜叶红于二月花。"
+  },
+  {
+    "id": "siege-media-zh4-recite-b",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "四年级",
+    "unit": "积累背诵",
+    "prompt": "背出王昌龄《芙蓉楼送辛渐》中诗人托友人捎话的最后两句。",
+    "answer": "洛阳亲友如相问，一片冰心在玉壶。"
+  },
+  {
+    "id": "siege-media-zh5-recite-b",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "五年级",
+    "unit": "积累背诵",
+    "prompt": "背出陆游《示儿》中诗人嘱咐儿孙的最后两句。",
+    "answer": "王师北定中原日，家祭无忘告乃翁。"
+  },
+  {
+    "id": "siege-media-zh6-recite-b",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "六年级",
+    "unit": "积累背诵",
+    "prompt": "背出孟浩然《宿建德江》中写旷野、江水和月亮的后两句。",
+    "answer": "野旷天低树，江清月近人。"
+  },
+  {
+    "id": "siege-media-zh7-recite-b",
+    "type": "recite",
+    "subject": "语文",
+    "grade": "七年级",
+    "unit": "积累背诵",
+    "prompt": "背出杜甫《望岳》中登上绝顶、俯视群山的最后两句。",
+    "answer": "会当凌绝顶，一览众山小。"
+  }
+]

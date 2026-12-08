@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>添加题目 · 封神攻城教师题库</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#292f29;--muted:#58645d;--line:#d6d9cf;--green:#245644;--accent:#944633}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f1e9;color:var(--ink);font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#243b33;color:#f5f4ec}
+nav{max-width:780px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
+nav strong{font:700 20px/1.2 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.06em}
+nav span{border-left:1px solid #75867d;padding-left:12px;font-size:14px}
+nav a{margin-left:auto;color:inherit;text-underline-offset:4px;font-size:14px}
+main{max-width:740px;margin:26px auto;padding:clamp(20px,4vw,38px);background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:6px}
+h1{margin:0 0 18px;font:700 clamp(26px,4vw,32px)/1.3 "Songti SC","Noto Serif CJK SC",serif}
+label,legend{font-weight:650}
+label{display:block;margin-bottom:5px}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=radio]),select,textarea{width:100%;min-width:0;padding:8px 11px;background:white;border:1px solid #aab4a8;border-radius:5px}
+textarea{display:block;min-height:66px;resize:vertical}
+:focus-visible{outline:3px solid #33866c;outline-offset:2px}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+.cols{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+.field,.cols{margin-bottom:14px}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+#listen legend{margin-bottom:5px}
+.choice{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:6px}
+.choice label{display:flex;align-items:center;gap:5px;margin:0;font-size:14px;font-weight:500}
+.choice input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--green)}
+audio{width:100%;max-width:450px;margin-top:8px;height:36px}
+.submit-area{padding-top:16px;border-top:1px solid var(--line)}
+.key-row{display:flex;align-items:end;gap:14px}
+.key{flex:1}
+button{min-height:43px;padding:8px 22px;border:0;border-radius:5px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#status{margin:10px 0 0;color:var(--green);font-weight:600}
+#status:empty{display:none}
+#status[data-error=true]{color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:600px){main{margin:14px 10px;padding:18px 14px}nav{padding:12px 16px}.cols{grid-template-columns:1fr 1.35fr;gap:8px}.key-row{flex-wrap:wrap}.key{min-width:100%}button{width:100%}}
+#batch{margin-top:32px;padding-top:20px;border-top:2px solid var(--green);scroll-margin-top:16px}
+#batch h2,#batch h3{margin:0 0 10px}
+#batch a,.jump a{color:var(--green);text-underline-offset:3px}
+.jump{margin:-8px 0 18px;font-size:14px}
+.batch-links{display:flex;gap:8px 24px;flex-wrap:wrap}
+#batch details{margin:10px 0 20px}#batch summary{font-weight:bold;cursor:pointer}
+#batchPrompt{height:120px;margin-bottom:10px}
+#batchReview{margin-top:22px}
+#reviewRows{padding-left:1.6em}
+#reviewRows li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#reviewRows p{margin:3px 0}
+#batchStatus{font-weight:bold;color:var(--green)}#batchStatus[data-error=true]{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><nav aria-label="教师导航"><strong>封神攻城</strong><span>教师题库</span><a href="/siege.html">返回游戏</a></nav></header>
+<main>
+<h1>添加题目</h1>
+<p class="jump"><a href="#batch">多道题？批量导入媒体题包 ↓</a></p>
+<form id="form" method="post" autocomplete="off">
+<fieldset id="editor">
+<div class="cols">
+<div><label for="grade">年级</label><select id="grade"><option>三年级</option><option>四年级</option><option>五年级</option><option>六年级</option><option>七年级</option></select></div>
+<div><label for="type">题型</label><select id="type">
+<option value="oral">英语口语</option><option value="listenPicture">听词选图</option><option value="listenDialogue">听对话答题</option>
+<option value="readAloud">语文朗读</option><option value="recite">语文背诵</option>
+</select></div>
+</div>
+<div class="field"><label for="prompt">题干</label><textarea id="prompt" required maxlength="500" placeholder="学生在答题时看到的题目要求"></textarea></div>
+<fieldset id="listen" hidden disabled>
+<div class="field"><label for="audio">听力音频</label><input id="audio" type="file" accept=".mp3,audio/mpeg" required aria-describedby="audioHint"><p class="hint" id="audioHint">上传 MP3，最大 3 MB。</p><audio id="preview" controls hidden></audio></div>
+<div class="field"><label for="script">听力原文</label><textarea id="script" required maxlength="1500"></textarea></div>
+<fieldset class="field" id="choices"><legend>四个选项</legend><p id="choiceHint" class="hint"></p></fieldset>
+</fieldset>
+<fieldset id="spoken">
+<div class="field"><label for="answer" id="answerLabel">参考回答</label><textarea id="answer" required maxlength="800"></textarea></div>
+<fieldset id="oral"><div class="field"><label for="rubric">评分要点</label><textarea id="rubric" required maxlength="500" placeholder="每行写一个必须表达的意思"></textarea></div></fieldset>
+</fieldset>
+<div class="submit-area">
+<div class="key-row"><div class="key"><label for="key">教师口令</label><input id="key" type="password" required autocomplete="off" aria-describedby="keyHint"></div><button id="save" type="submit">保存到题库</button></div>
+<p class="hint" id="keyHint">只有教师可以添加题目，请勿向学生提供口令。</p>
+<p id="status" role="status" aria-live="polite"></p>
+</div></fieldset>
+</form>
+<section id="batch" aria-labelledby="batchTitle">
+<h2 id="batchTitle">批量导入媒体题</h2>
+<p>将题目清单和 MP3 打包为 ZIP。每包最多 50 题、12 MB，每段 MP3 最大 3 MB。</p>
+<p class="batch-links"><a download href="/api/siege/media/templates/blank.zip">下载空模板</a><a download href="/api/siege/media/templates/example.zip">下载完整示例（5 题）</a></p>
+<details><summary>用 AI 制作题包</summary>
+<p>解压示例，把 manifest.json 发给 AI；将方括号改成你的要求，再复制下方提示词。</p>
+<textarea id="batchPrompt" readonly aria-label="AI 制作提示词">参考示例，为[年级]的[知识点]原创[题量]道攻城媒体题。按我指定的[题型]生成完整的 UTF-8 manifest.json。format 为 siege-media，version 为 1，为本套题取唯一 packId，为每题取唯一 id，两者以小写字母开头，仅用小写字母、数字、连字符。用中文年级（三年级至七年级）。听词选图 listenPicture 和听对话 listenDialogue 每题四个不同选项，answerIndex 从 0 数，script 写逐字原文，audio 填 audio/题目id.mp3；另交付逐题录音稿和正确选项理由。英语口语 oral 提供 answer 和按换行分隔的 rubric。语文朗读 readAloud 和背诵 recite 填 answer 原文。最后核对年级、题型、答案和每个文件名。</textarea>
+<button type="button" id="copyBatch">复制制作提示词</button>
+<p>按清单原文录制或合成 MP3。把 manifest.json 和 audio 文件夹压缩在同一个 ZIP 中。保留原有 packId 和题目 id，方便识别重复导入。</p>
+<p>修复时可把报错和对应题目发给 AI，要求它「保留题目 ID，只修正报错字段，列出需要补录的音频文件名」。音频内容、答案和原文请在预览中逐题核对。</p>
+</details>
+<form id="batchForm" autocomplete="off"><fieldset id="batchEditor">
+<div class="field"><label for="batchFile">媒体题包</label><input id="batchFile" type="file" accept=".zip,application/zip" required></div>
+<div class="key-row"><div class="key"><label for="batchKey">批量导入教师口令</label><input id="batchKey" type="password" required autocomplete="off"></div><button id="batchCheck" type="submit">预览题包</button></div>
+<div id="batchReview" hidden><h3>逐题核对</h3><p class="hint">听力题可在游戏服务本地判分。口语、朗读和背诵需启用语音评分。</p><ol id="reviewRows"></ol><button id="batchSave" type="button">确认导入</button></div>
+</fieldset></form>
+<p id="batchStatus" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('form');
+const editor = byId('editor');
+const fileInput = byId('audio');
+const preview = byId('preview');
+const submit = byId('save');
+let previewUrl = '';
+let saving = false;
+const reading = {
+  oral: ['参考回答', '例如：Could I have a glass of water, please?'],
+  readAloud: ['朗读原文', '学生将看到并朗读这段文字'],
+  recite: ['背诵原文', '用于核对背诵内容，作答前对学生隐藏']
+};
+const letters = ['A', 'B', 'C', 'D'];
+for (const [index, letter] of letters.entries()) {
+  const row = document.createElement('div');
+  row.className = 'choice';
+  const option = document.createElement('input');
+  option.id = 'choice' + index;
+  option.setAttribute('aria-label', '选项 ' + letter);
+  option.maxLength = 80;
+  option.required = true;
+  const label = document.createElement('label');
+  const radio = document.createElement('input');
+  radio.type = 'radio';
+  radio.name = 'correct';
+  radio.value = index;
+  radio.required = true;
+  radio.setAttribute('aria-label', '将 ' + letter + ' 设为正确选项');
+  label.append(radio, '正确');
+  row.append(option, label);
+  byId('choices').append(row);
+}
+function setStatus(message, error = false) {
+  const status = byId('status');
+  status.textContent = message;
+  status.dataset.error = String(error);
+}
+function showGroup(id, visible) {
+  const group = byId(id);
+  group.hidden = !visible;
+  group.disabled = !visible;
+}
+function setType() {
+  const type = byId('type').value;
+  const listening = type.startsWith('listen');
+  showGroup('listen', listening);
+  showGroup('spoken', !listening);
+  showGroup('oral', type === 'oral');
+  if (listening) {
+    const picture = type === 'listenPicture';
+    byId('choiceHint').textContent = picture ? '每个选项填写一个图标（如 🐰），并勾选正确项。' : '填写四个不同的答案，并勾选正确项。';
+    letters.forEach((letter, i) => { byId('choice' + i).placeholder = (picture ? '图标 ' : '选项 ') + letter; });
+  } else {
+    const [label, placeholder] = reading[type];
+    byId('answerLabel').textContent = label;
+    byId('answer').placeholder = placeholder;
+  }
+}
+function clearPreview() {
+  preview.pause();
+  preview.removeAttribute('src');
+  preview.load();
+  preview.hidden = true;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = '';
+}
+fileInput.addEventListener('change', () => {
+  clearPreview();
+  fileInput.setCustomValidity('');
+  const file = fileInput.files[0];
+  if (!file) return;
+  if (file.size > 3 * 1024 * 1024 || !file.size) {
+    fileInput.setCustomValidity('请选择 3 MB 以内的非空 MP3 文件。');
+    fileInput.reportValidity();
+    return;
+  }
+  previewUrl = URL.createObjectURL(file);
+  preview.src = previewUrl;
+  preview.hidden = false;
+});
+function audioBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(new Error('无法读取所选音频，请重新选择文件。'));
+    reader.readAsDataURL(file);
+  });
+}
+form.addEventListener('input', () => setStatus(''));
+byId('type').addEventListener('change', () => { setType(); setStatus(''); });
+setType();
+window.addEventListener('pagehide', () => { byId('key').value = ''; });
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (saving) return;
+  const type = byId('type').value;
+  const grade = byId('grade').value;
+  const body = {type, grade, prompt: byId('prompt').value.trim()};
+  const key = byId('key').value;
+  const listening = type.startsWith('listen');
+  if (listening) {
+    body.choices = letters.map((_, i) => byId('choice' + i).value.trim());
+    if (body.choices.includes('') || new Set(body.choices).size !== 4) {
+      setStatus('请填写四个不同的选项。', true);
+      return;
+    }
+    body.answerIndex = Number(form.elements.correct.value);
+    body.script = byId('script').value.trim();
+  } else {
+    body.answer = byId('answer').value.trim();
+    if (type === 'oral') body.rubric = byId('rubric').value.trim();
+  }
+  saving = true;
+  editor.disabled = true;
+  submit.textContent = '正在保存…';
+  setStatus('');
+  try {
+    if (listening) body.audioBase64 = await audioBase64(fileInput.files[0]);
+    const response = await fetch('/api/siege/media/add', {
+      method: 'POST', headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key},
+      body: JSON.stringify(body), credentials: 'same-origin', cache: 'no-store'
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || '保存未成功，请检查教师口令和题目内容。');
+    if (!result.id) throw new Error('未收到保存确认，请核对题库后再试。');
+    form.reset();
+    byId('grade').value = grade;
+    byId('type').value = type;
+    byId('key').value = key;
+    clearPreview();
+    setType();
+    setStatus('已保存到' + grade + '题库，可以继续添加。');
+  } catch (error) {
+    setStatus(error instanceof TypeError ? '连接失败，请核对题库后再试。' : error.message, true);
+  } finally {
+    editor.disabled = false;
+    saving = false;
+    submit.textContent = '保存到题库';
+  }
+});
+const batchFile = byId('batchFile');
+const batchKey = byId('batchKey');
+const batchReview = byId('batchReview');
+const batchStatus = byId('batchStatus');
+let reviewedFile = null;
+function batchMessage(message, error = false) {
+  batchStatus.textContent = message;
+  batchStatus.dataset.error = String(error);
+}
+function resetBatchReview() {
+  reviewedFile = null;
+  batchReview.hidden = true;
+  byId('reviewRows').replaceChildren();
+}
+function renderReview(questions) {
+  const rows = byId('reviewRows');
+  for (const item of questions) {
+    const li = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = [item.grade, byId('type').querySelector('option[value="' + item.type + '"]').text, item.ref].join(' · ');
+    li.append(title);
+    const lines = [item.prompt];
+    if (item.choices) lines.push('选项：' + item.choices.join(' / '));
+    lines.push('答案：' + item.answer);
+    if (item.script) lines.push('听力原文：' + item.script);
+    if (item.rubric) lines.push('评分要点：' + item.rubric.join('；'));
+    if (item.exists) lines.push('已导入，将跳过');
+    for (const line of lines) {
+      const p = document.createElement('p');
+      p.textContent = line;
+      li.append(p);
+    }
+    if (item.audioBase64) {
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.preload = 'none';
+      audio.src = 'data:audio/mpeg;base64,' + item.audioBase64;
+      li.append(audio);
+    }
+    rows.append(li);
+  }
+}
+async function sendBatch(save) {
+  const file = batchFile.files[0];
+  if (!file || !batchKey.value || (save && file !== reviewedFile)) return;
+  if (file.size > 12 * 1024 * 1024) {
+    batchMessage('ZIP 最大 12 MB，请缩小音频或拆分成多个题包。', true);
+    return;
+  }
+  if (!save) resetBatchReview();
+  byId('batchEditor').disabled = true;
+  batchMessage(save ? '正在导入…' : '正在校验题包…');
+  try {
+    const response = await fetch('/api/siege/media/batch/' + (save ? 'import' : 'preview'), {
+      method:'POST', headers:{'Content-Type':'application/zip','Authorization':'Bearer ' + batchKey.value},
+      body:file, credentials:'same-origin', cache:'no-store'
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || '上传失败，请检查口令、文件大小和服务连接。');
+    if (save) {
+      resetBatchReview();
+      batchMessage('已导入 ' + result.added + ' 题，跳过重复 ' + result.skipped + ' 题。');
+    } else {
+      renderReview(result.questions);
+      reviewedFile = file;
+      batchReview.hidden = false;
+      byId('batchSave').disabled = !result.added;
+      batchMessage('可新增 ' + result.added + ' 题，已存在 ' + result.skipped + ' 题。');
+    }
+  } catch (error) {
+    batchMessage(error instanceof TypeError ? '连接失败。重新预览同一文件可核对是否已导入。' : error.message, true);
+  } finally {
+    byId('batchEditor').disabled = false;
+  }
+}
+byId('batchForm').addEventListener('submit', event => {event.preventDefault(); sendBatch(false);});
+byId('batchSave').addEventListener('click', () => sendBatch(true));
+for (const input of [batchFile,batchKey]) {
+  input.addEventListener('input', () => {resetBatchReview(); batchMessage('');});
+}
+byId('copyBatch').addEventListener('click', async () => {
+  const prompt = byId('batchPrompt');
+  try {
+    await navigator.clipboard.writeText(prompt.value);
+    byId('copyBatch').textContent = '已复制';
+  } catch {
+    prompt.focus(); prompt.select();
+    byId('copyBatch').textContent = '文字已选中，请复制';
+  }
+});
+window.addEventListener('pagehide', () => {batchKey.value = ''; resetBatchReview();});
+</script>
+</body>
+</html>

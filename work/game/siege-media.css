@@ -1,0 +1,62 @@
+#siegeBattle .sq-media .sm-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.3cqw, 12px);
+  min-width: 0;
+  padding: clamp(10px, 2.8cqw, 24px);
+  border: 0 solid transparent;
+  border-image: url('{{ASSET:surface-paper-plain.webp}}') 27 30 30 fill / clamp(10px, 3cqw, 24px) stretch;
+  color: #382310;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+.sm-card .sm-body { display: grid; gap: clamp(7px, 1.55cqw, 13px); align-content: start; }
+.sm-card .sm-prompt, .sm-card blockquote { margin: 0; overflow-wrap: anywhere; }
+.sm-card .sm-prompt {
+  font: 750 clamp(16px, 3.1cqw, 27px)/1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.sm-card blockquote {
+  border-inline-start: 3px solid #a4824d;
+  padding-inline-start: .65em;
+  font: 650 clamp(16px, 3.3cqw, 28px)/1.42 "Trebuchet MS", "PingFang SC", sans-serif;
+}
+#siegeBattle .sq-media[data-sq-locked=true] .sm-card { aspect-ratio: auto; }
+.sm-card .sm-review { display: grid; gap: .4em; margin: 0; color: #4f321b; font: 600 clamp(13px, 2.45cqw, 20px)/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+.sm-card .sm-review div { display: grid; grid-template-columns: auto 1fr; column-gap: .7em; align-items: baseline; }
+.sm-card .sm-review dt { color: #70512d; font-size: .86em; }
+.sm-card .sm-review dd { margin: 0; white-space: pre-line; min-width: 0; }
+.sm-card .sm-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.sm-card button {
+  min-height: 36px;
+  padding: .36em .8em;
+  border: 1px solid #997342;
+  border-radius: 6px;
+  background: #f9e2b3;
+  color: #3e2912;
+  font: 680 clamp(13px, 2.15cqw, 18px)/1.25 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.sm-card button:hover:enabled { background: #fff1cd; }
+.sm-card button:focus-visible { outline: 2px solid #853e18; outline-offset: 2px; }
+.sm-card button:disabled { opacity: .64; cursor: default; }
+.sm-card .sm-tools button:first-child, .sm-card [data-sm-action=submit] {
+  border-color: #714b24;
+  background: #785027;
+  color: #fff5d9;
+}
+.sm-card .sm-tools button:first-child:hover:enabled, .sm-card [data-sm-action=submit]:hover:enabled { background: #5d3b1e; }
+.sm-card .sm-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4px, .85cqw, 8px); }
+.sm-card .sm-choices:has(.sm-picture) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sm-card .sm-choices button { position: relative; min-height: 42px; min-width: 0; padding: .25em .4em .25em 1.25em; overflow-wrap: anywhere; }
+.sm-card .sm-picture span { font: normal clamp(25px, 5.8cqw, 48px)/1.12 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.sm-card kbd { position: absolute; inset: 50% auto auto .35em; transform: translateY(-50%); color: #735633; font: 700 clamp(9px, 1.45cqw, 13px) monospace; }
+.sm-card footer { display: flex; align-items: center; justify-content: space-between; gap: .6em; }
+.sm-card .sm-status { min-width: 0; color: #58432c; font: 600 clamp(12px, 2cqw, 16px)/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+.sm-card footer button { flex: none; min-height: 32px; padding: .30em .60em; font-size: clamp(12px, 1.9cqw, 15px); }
+@media (max-width: 420px) {
+  .sm-card .sm-choices button { padding-inline: .22em; }
+  .sm-card kbd { display: none; }
+}

@@ -1,0 +1,15 @@
+.spellpanel{min-width:0;margin:9px 0 0;padding:0;border:0;color:#eee7dc}
+.spelltitle{padding:0;font-size:13px;color:#d8c59a;font-weight:700}
+.spellmask,.spelltiles,.spellentry{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}
+.spellmask i{font:700 15px/22px ui-monospace,monospace;border-bottom:2px solid #777269;color:#fbdf9a;text-align:center;min-width:17px}
+.spelltiles button,.spellentry button{min-height:33px;border:1px solid #68625c;border-radius:5px;background:#383b40;color:#fff6de;touch-action:manipulation;cursor:pointer}
+.spelltiles button{min-width:33px;padding:0 5px;font:700 16px/1 ui-monospace,monospace}
+.spelltiles button:disabled,.spellentry button:disabled{opacity:.4;cursor:default}
+.spellentry{flex-wrap:nowrap}
+.spellentry input{width:80px;min-width:0;flex:1;border-radius:5px;background:#141b22;color:#fff;padding:7px;border:1px solid #706b63;font:16px/1.2 ui-monospace,monospace}
+.spellentry button{padding:0 8px;white-space:nowrap}
+.spellentry [data-spell-submit]{background:#59492e;color:#ffdf9a;border-color:#9a7e46}
+.spellresult{display:block;font-size:14px;font-weight:700;color:#ffcc90}
+.spellpanel.solved .spellresult{color:#91e7b6}
+.spellpanel input:focus-visible,.spellpanel button:focus-visible{outline:2px solid #f6c76a;outline-offset:2px}
+@media(max-width:580px){.spelltiles button{min-height:36px;min-width:32px}.spellentry{flex-wrap:wrap}.spellentry input{flex-basis:100%}}

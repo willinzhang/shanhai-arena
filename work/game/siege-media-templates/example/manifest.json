@@ -1,0 +1,36 @@
+{
+  "format": "siege-media",
+  "version": 1,
+  "packId": "school-and-river-v1",
+  "author": "山海斗场示例",
+  "license": "CC0-1.0",
+  "questions": [
+    {
+      "id": "pic-boat", "grade": "三年级", "type": "listenPicture",
+      "prompt": "听英语单词，选出相应的图片。",
+      "audio": "audio/pic-boat.mp3", "script": "A boat.",
+      "choices": ["🚗", "🚲", "⛵", "🚂"], "answerIndex": 2
+    },
+    {
+      "id": "dialogue-time", "grade": "四年级", "type": "listenDialogue",
+      "prompt": "听对话，美术社团几点开始？",
+      "audio": "audio/dialogue-time.mp3", "script": "When does the art club start? It starts at four.",
+      "choices": ["2:00", "3:00", "4:00", "5:00"], "answerIndex": 2
+    },
+    {
+      "id": "borrow-pencil", "grade": "四年级", "type": "oral",
+      "prompt": "你的铅笔忘带了。用英语礼貌地向同桌借一支。",
+      "answer": "May I borrow a pencil, please?", "rubric": "表达想借一支铅笔\n使用礼貌的请求语气"
+    },
+    {
+      "id": "river-morning", "grade": "三年级", "type": "readAloud",
+      "prompt": "请清楚地朗读这两句话。",
+      "answer": "清晨，河面起了一层薄雾。一只小船从桥下慢慢驶过。"
+    },
+    {
+      "id": "river-rhyme", "grade": "三年级", "type": "recite",
+      "prompt": "请背诵课前学过的四句童谣《小船》。",
+      "answer": "小船轻轻摇，白鹅过小桥。水边杨柳绿，枝头喜鹊叫。"
+    }
+  ]
+}

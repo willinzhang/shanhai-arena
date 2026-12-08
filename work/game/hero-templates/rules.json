@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "maxChars": 900000,
+  "roomChars": 1400000,
+  "cell": 192,
+  "builtin": [
+    "wenzhong",
+    "nezha"
+  ],
+  "types": {
+    "arena-hero": {
+      "game": "arena",
+      "presets": [
+        "staff-sweep"
+      ],
+      "slots": {
+        "portrait": 1,
+        "idle": 1,
+        "attack": 4,
+        "hurt": 1,
+        "down": 1,
+        "super": 4,
+        "victory": 4
+      },
+      "timingHero": "shaseng",
+      "defaults": {
+        "grip": [
+          100,
+          98
+        ],
+        "tip": [
+          180,
+          87
+        ],
+        "hitFrame": 2,
+        "sound": "hit_blunt"
+      },
+      "sounds": [
+        "hit_blunt",
+        "hit_slash",
+        "hit_pierce",
+        "hit_magic"
+      ]
+    },
+    "siege-commander": {
+      "game": "siege",
+      "presets": [
+        "thunder",
+        "binding"
+      ],
+      "slots": {
+        "portrait": 1,
+        "idle": 1,
+        "cast": 4,
+        "exit": 1
+      }
+    }
+  },
+  "arenaBuiltin": [
+    {
+      "id": "wukong",
+      "name": "孙悟空",
+      "book": "西游记",
+      "spell": "大圣擎天",
+      "weapon": "金箍棒",
+      "color": "#ffbc58"
+    },
+    {
+      "id": "bajie",
+      "name": "猪八戒",
+      "book": "西游记",
+      "spell": "天蓬卷浪",
+      "weapon": "九齿钉耙",
+      "color": "#7ae9e3"
+    },
+    {
+      "id": "shaseng",
+      "name": "沙僧",
+      "book": "西游记",
+      "spell": "流沙破阵",
+      "weapon": "降妖宝杖",
+      "color": "#94e2b4"
+    },
+    {
+      "id": "tangseng",
+      "name": "唐僧",
+      "book": "西游记",
+      "spell": "金莲普照",
+      "weapon": "九环锡杖",
+      "color": "#f5c66c"
+    },
+    {
+      "id": "wusong",
+      "name": "武松",
+      "book": "水浒传",
+      "spell": "景阳啸虎",
+      "weapon": "双戒刀",
+      "color": "#ff9461"
+    },
+    {
+      "id": "linchong",
+      "name": "林冲",
+      "book": "水浒传",
+      "spell": "风雪穿云",
+      "weapon": "花枪",
+      "color": "#a5d8fa"
+    },
+    {
+      "id": "guanyu",
+      "name": "关羽",
+      "book": "三国演义",
+      "spell": "青龙偃月",
+      "weapon": "青龙偃月刀",
+      "color": "#8ae5a5"
+    },
+    {
+      "id": "zhaoyun",
+      "name": "赵云",
+      "book": "三国演义",
+      "spell": "龙胆破阵",
+      "weapon": "龙胆亮银枪",
+      "color": "#a4cfff"
+    }
+  ]
+}

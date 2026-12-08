@@ -1,0 +1,29 @@
+#siegeCutin[hidden] { display:none; }
+#siegeCutin {
+  --scene:url('{{ASSET:cast-sky-wenzhong.webp}}');
+  --title:url('{{ASSET:cast-title-wenzhong.webp}}');
+  position:fixed; inset:0; z-index:100; isolation:isolate; overflow:hidden;
+  background:#182744 var(--scene) center / cover no-repeat;
+  overscroll-behavior:contain; touch-action:none;
+}
+#siegeCutin[data-side="1"] {
+  --scene:url('{{ASSET:cast-sky-nezha.webp}}');
+  --title:url('{{ASSET:cast-title-nezha.webp}}');
+}
+#siegeCutin::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,transparent 42%,#19213b55);
+}
+#siegeCutin .cast-trail { position:absolute; inset:0; width:100%; height:100%; }
+#siegeCutin::after {
+  content:""; position:absolute; top:13%; right:5%; width:43%; height:24%;
+  background:var(--title) center / contain no-repeat;
+  filter:drop-shadow(0 3px 2px #33151dc9) drop-shadow(0 6px 12px #2021398c);
+  pointer-events:none;
+}
+#siegeCutin[data-side="1"]::after { right:auto; left:6%; width:37%; }
+@media (max-aspect-ratio: 20/23) {
+  #siegeCutin::after,#siegeCutin[data-side="1"]::after { left:9%; top:12%; width:82%; height:18%; }
+}
+/* Native tap ink can be painted above the next screen while the release button loses focus. */
+#siegeSkill0,#siegeSkill1 { -webkit-tap-highlight-color:transparent; }

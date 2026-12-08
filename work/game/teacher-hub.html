@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教师管理 · 山海斗场</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;color:#233a32;background:#f5f5ee;--ink:#19483b;--muted:#53675c;--border:#ced9ce}
+*{box-sizing:border-box}body{margin:0}header{background:#1b3c32;color:white}nav,main{width:min(100%,880px);margin:auto;padding:0 24px}
+nav,.titlebar,.bar,.actions,.templates,.row,.toggles{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:56px;justify-content:space-between}nav a{color:#fff}main{padding-bottom:48px}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.035em;line-height:1.25;margin:30px 0 20px}h2{font-size:21px;line-height:1.35;margin:0}p{margin:8px 0}
+a{color:#205f46;text-underline-offset:3px}a:hover{color:#127348}header a:hover{color:white}
+button,select,input,textarea{font:inherit;max-width:100%}button,select,input:not([type=checkbox]),textarea{border:1px solid #a2b4a6;border-radius:7px;background:white;color:var(--ink);padding:8px 12px}
+button{cursor:pointer}button:hover:not(:disabled){background:#eef4ed}button:disabled{opacity:.54;cursor:default}
+.primary,button.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:650}.primary:hover,button.primary:hover:not(:disabled){background:#29634b}
+:focus-visible,.file-action:focus-within{outline:3px solid #5274ae;outline-offset:3px}[hidden]{display:none!important}
+label{display:inline-grid;gap:4px}textarea{display:block;width:100%}input[type=checkbox]{accent-color:#235840;width:17px;height:17px;vertical-align:middle}
+.card{border:1px solid var(--border);border-radius:13px;background:#fff}.main-card{overflow:hidden}.work-area{padding:24px}
+.import-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#eef3e8;border-left:4px solid #4c7557;padding:24px}
+.quiet,small,.review-meta{color:var(--muted)}.import-head p{margin:5px 0 0}
+.file-action{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 20px;border-radius:7px;cursor:pointer}
+.file-action input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.file-action:has(input:disabled){opacity:.55}
+.templates{gap:10px 20px;padding-bottom:15px}details>summary{cursor:pointer;color:var(--ink);font-weight:600}details>summary:focus-visible{outline-offset:0}
+.inner-disclosure{border-top:1px solid #dde5dc;padding:12px 0 0}.inner-disclosure[open]>summary{margin-bottom:12px}.sub-fields{display:grid;gap:14px}.sub-fields label{max-width:100%}
+.status-card{margin:16px 0 24px;padding:16px 22px}.status-card h2{font-size:17px}#liveGames{display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:6px;color:var(--muted)}#liveGames span{overflow-wrap:anywhere}
+.tools{display:grid;gap:8px}.tool>summary{padding:14px 20px}.tool[open]>summary{border-bottom:1px solid var(--border)}.tool-body{padding:16px 20px}
+.titlebar{justify-content:space-between;margin-bottom:12px}.subtle-button{border:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.review-name{width:min(100%,430px)}.review-rows{margin:12px 0}.review-rows ol{padding:0;list-style:none;margin:0}
+.review-rows li{padding:10px 0;border-top:1px solid #e1e7df;overflow-wrap:anywhere}.review-stem{display:block}.review-meta,.review-answer,.review-options,.review-explanation{font-size:14px;margin:2px 0}.review-answer{color:#215c41}
+.row-actions{display:inline-flex;gap:8px}.row-actions button{padding:4px 8px;font-size:14px}.page-turn{display:flex;gap:12px;align-items:center;margin:10px 0}
+.use-panel{border-top:1px solid var(--border);background:#f2f6ef;padding:20px 24px}.use-panel h2{font-size:18px}.toggles{margin:10px 0}.toggles label{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:7px;padding:9px 12px;cursor:pointer}
+.toggles label:has(:checked){border-color:#51795d;background:#e4f1e3}.actions{margin-top:12px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.games>fieldset{min-width:0;border:1px solid var(--border);border-radius:7px}.games label{margin:6px 8px 4px 0}.games select{display:block}
+.row{padding:10px 0;border-bottom:1px solid #e1e7df}.row:last-child{border:0}.row strong{margin-right:auto;overflow-wrap:anywhere}
+#status{position:sticky;bottom:10px;z-index:1;max-width:100%;margin-top:12px;background:#e0efdf;color:#204e33;border:1px solid #95b89a;border-radius:8px;padding:10px 14px;box-shadow:0 2px 9px #18352515}
+#status:empty,#similar:empty{display:none}#status[data-error=true],#rowError:not(:empty){background:#ffebe3;color:#792d19}#similar{color:#70450e}
+dialog{width:min(620px,94vw);max-height:90dvh;border:1px solid var(--border);border-radius:12px;padding:22px}dialog::backdrop{background:#13291f85}
+#editForm label,.sub-fields>label{display:grid;margin:8px 0}#inspectBody button{margin:4px}
+@media(min-width:800px){#draft{display:grid;grid-template-columns:minmax(0,1fr) 245px}#draft .use-panel{border-top:0;border-left:1px solid var(--border);padding:24px 18px}.use-panel .toggles,.use-panel .actions{display:grid}.use-panel small{display:block}}
+@media(max-width:600px){nav,main{padding-left:14px;padding-right:14px}h1{margin:22px 0 14px}.import-head,.work-area,.use-panel{padding:17px}.import-head{align-items:flex-start;flex-direction:column;gap:12px}.file-action{width:100%}.status-card,.tool-body{padding:14px 16px}.status-card{margin:12px 0 18px}#liveGames{display:grid;gap:2px}.tool>summary{padding:13px 16px}.games{grid-template-columns:1fr}.row{gap:6px}.row strong{flex-basis:100%}.actions button{min-height:44px}.bar{align-items:flex-start}dialog{padding:15px}}
+</style></head><body>
+<header><nav><strong>教师管理</strong><a href="{{HOME_URL}}">回游戏大厅</a></nav></header>
+<main>
+<h1>课堂题包</h1>
+<section class="card main-card" aria-label="准备课堂题包">
+  <div id="importArea">
+    <div class="import-head">
+      <div><h2>导入题包</h2><p class="quiet">支持 Excel、CSV 和已导出的 JSON 题包。</p></div>
+      <label class="file-action primary">选择文件<input id="importPack" type="file" accept=".xlsx,.xls,.csv,.json" disabled></label>
+    </div>
+    <div class="work-area">
+      <div class="templates"><a href="{{BLANK_QUIZ_XLSX}}" download="空白题目模板.xlsx">下载空白模板</a><a href="{{SAMPLE_QUIZ_XLSX}}" download="三科题目示例.xlsx">下载已填示例</a></div>
+      <details class="inner-disclosure"><summary>更多出题方式</summary><div class="sub-fields">
+        <label>表格导入目标<select id="importTarget"><option value="">按题包名匹配或新建</option></select></label>
+        <details><summary>从原题库选题</summary><div class="bar"><label>科目<select id="sourceSubject"><option>语文</option><option>数学</option><option>英语</option></select></label><label>年级<input id="sourceGrade" placeholder="例如：三年级"></label><label>单元<input id="sourceUnit" placeholder="填写原单元名称"></label><button id="fromBank">预览选中的题</button></div></details>
+        <details><summary>AI 出题与审题提示词</summary><textarea rows="10" readonly aria-label="AI 提示词">{{QUIZ_AUTHOR_GUIDE}}</textarea></details>
+        <a id="oldBank" href="{{ARENA_URL}}?mode=local#library">原题库管理</a>
+      </div></details>
+    </div>
+  </div>
+  <div id="draft" hidden>
+    <div class="work-area">
+      <div class="titlebar"><h2 id="reviewHeading" tabindex="-1">核对题目</h2><button id="cancel" class="subtle-button">取消导入</button></div>
+      <label class="review-name">题包名称<input id="packName" maxlength="120"></label>
+      <p id="summary" class="quiet"></p><p id="similar"></p>
+      <div id="review" class="review-rows"></div>
+      <details id="credits" class="inner-disclosure"><summary>作者与使用授权</summary><div class="bar"><label>作者<input id="packAuthor" maxlength="120"></label><label>使用授权<input id="packLicense" maxlength="120" placeholder="例如：仅供本班教学"></label></div></details>
+    </div>
+    <div class="use-panel">
+      <h2>用在哪些游戏？</h2>
+      <div class="toggles"><label><input id="useArena" type="checkbox" value="arena">山海斗场</label><label><input id="useSiege" type="checkbox" value="siege">封神攻城</label></div>
+      <small id="useHint">可多选，下次开局生效。</small>
+      <div class="actions"><button id="usePack" class="primary" disabled>保存并启用</button><button id="savePack">仅保存到题包库</button></div>
+    </div>
+  </div>
+</section>
+<section class="card status-card"><h2>游戏当前用题</h2><div id="liveGames"></div></section>
+<div class="tools">
+  <details class="card tool" id="libraryPanel"><summary>题包库 <span id="packCount"></span></summary><div class="tool-body" id="packs"></div></details>
+  <details class="card tool" id="settingsPanel"><summary>游戏出题设置</summary><div class="tool-body"><div class="games" id="games"></div>
+    <p class="quiet">选择题源和题型，发布后从下一局生效。</p><button class="primary" id="publish">发布游戏设置</button>
+    <details class="inner-disclosure" style="margin-top:14px"><summary>恢复上一版</summary><p id="revision"></p><button id="restore">恢复上次保存前的设置与题包</button></details>
+  </div></details>
+  <details class="card tool"><summary>听说题与游戏角色</summary><div class="tool-body bar"><a id="media" href="siege-teacher.html#batch">攻城听力、口语与朗读题</a><span id="mediaOffline" hidden>媒体题录入请从联机服务打开。</span><a href="{{HERO_URL}}?game=arena">擂台英雄</a><a href="{{HERO_URL}}?game=siege">攻城主将</a></div></details>
+</div>
+<div role="status" id="status"></div>
+<dialog id="inspect" aria-labelledby="inspectTitle"><h2 id="inspectTitle"></h2><div id="inspectBody" class="review-rows"></div><button id="closeInspect">关闭</button></dialog>
+<dialog id="editRow" aria-labelledby="editTitle"><h2 id="editTitle">修改草稿题目</h2><form id="editForm"><label>题目<textarea name="q" required rows="3"></textarea></label><div id="editOptions"></div><label>解析<textarea name="explanation" rows="2" maxlength="2000"></textarea></label><p id="rowError" role="status"></p><button class="primary">保存到草稿</button> <button type="button" id="closeEdit">取消</button></form></dialog>
+</main><script>/*XLSX_LIB*/</script><script>/*TEACHER_SCRIPT*/</script></body></html>

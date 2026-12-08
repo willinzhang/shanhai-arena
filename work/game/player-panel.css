@@ -1,0 +1,71 @@
+.players-strip,.player-seats,.player-links,.player-seat,.player-choice,.book-tabs,.book-actions,.book-paging,.book-overview,.board-grade,.study-result{display:flex;align-items:center;gap:8px}
+.players-strip{flex-wrap:wrap;gap:8px 14px;margin:12px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--stroke)}
+.player-seats,.player-links,.book-actions,.book-overview,.study-result,.book-tabs{flex-wrap:wrap}
+.player-links{margin-left:auto}
+.player-seat,.player-choice{padding:5px 10px 5px 5px;text-align:left;background:#151d28;color:var(--ink);min-width:0}
+.player-seat>span:not(.player-face):not(.seat-action){display:grid;min-width:0}
+.player-seat strong,.player-choice b,.board-row>span{overflow-wrap:anywhere}
+.player-seat strong{font-size:14px;line-height:1.2}
+.player-seat small,.player-note,.player-choice small,.seat-action,.score-study small,.board-grade,.practice-progress,.book-paging{color:#bfc7d2;font-size:13px}
+.player-seat small{font-size:10px;color:var(--gold)}
+.seat-action{margin-left:6px;color:var(--gold);font-size:12px}
+.player-face{display:block;flex:none;height:34px;width:34px;object-fit:cover;object-position:50% 22%;border-radius:6px;background:#303647}
+.guest-face{display:grid;place-items:center;background:#2e333d;color:#dbcba9;font:700 18px/1 'Songti SC',serif}
+.players-strip>.player-note{flex-basis:100%;margin:0}
+.player-dialog{overflow-wrap:anywhere}
+.player-dialog h3,.score-study h3{font-size:17px;color:var(--gold);margin:14px 0 8px}
+.player-dialog .player-note{margin:10px 0}
+.player-dialog select,.player-dialog input[type=text]{max-width:100%;color:var(--ink);padding:6px 9px;min-height:36px;background:#151c26}
+.profile-choices{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.player-choice small{margin-left:auto;white-space:nowrap}
+.player-choice:disabled{opacity:.6}
+.player-form{display:grid;gap:12px;border-top:1px solid var(--stroke);padding-top:3px;margin-top:12px}
+.player-form>label,.book-filters label{display:grid;gap:4px;color:#c5cbd4;font-size:13px}
+.player-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.player-form legend{padding:0;margin-bottom:4px;color:#c5cbd4;font-size:13px}
+.avatar-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.avatar-option{display:grid;justify-items:center;gap:4px;position:relative;padding:6px 3px;border:1px solid var(--stroke);border-radius:7px;cursor:pointer;background:#151c26;font-size:13px}
+.avatar-option input{position:absolute;opacity:0;width:1px;height:1px}
+.avatar-option:has(:checked),.practice-option:has(:checked),.book-tabs button[aria-pressed=true]{border-color:#c2a470;background:#34302c;color:var(--gold)}
+.avatar-option:focus-within,.practice-option:focus-within{outline:2px solid #ffdc82;outline-offset:1px}
+.player-error{margin:0;color:#ffac92}
+.board-grade select{min-width:9em}
+.board-row{display:grid;grid-template-columns:2.25em auto 1fr auto;align-items:center;gap:9px;padding:7px;border-bottom:1px solid var(--stroke);font-size:14px}
+.board-rank,.board-row b,.award-points,.book-overview b,.practice-total b{color:var(--gold);font-variant-numeric:tabular-nums}
+.board-row.own{background:#2e2d2b}
+.board-row .player-face{height:28px;width:28px}
+.book-overview{padding:10px 0;color:#d3d9dc;gap:4px 14px;font-size:14px}
+.subject-stats,.mistake{border:1px solid var(--stroke);border-radius:7px;background:#151d27;padding:8px 12px;margin:5px 0}
+.player-dialog summary{cursor:pointer}
+.subject-stats summary{font-size:14px;font-weight:600}
+.subject-stats table{margin-top:8px;width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.subject-stats :is(td,th){text-align:right;padding:4px 2px;border-top:1px solid var(--stroke)}
+.subject-stats tr>:first-child{text-align:left}
+.subject-stats thead th{color:#c5cbd4}
+.book-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.book-filters select{width:100%;padding:5px}
+.book-actions{margin:10px 0}
+.book-actions b:first-child{margin-right:auto;font-size:14px}
+.book-tabs{margin-bottom:8px}
+.book-paging{justify-content:center;margin:10px 0}
+.mistake{font-size:14px}
+.mistake summary small,.mistake summary span{font-size:12px;color:#b9c6ce}
+.mistake summary strong{display:block;margin:3px 0}
+.mistake p{margin:4px 0}
+.mistake div{border-top:1px solid var(--stroke);padding-top:6px;margin-top:7px}
+.practice-option{display:flex;align-items:baseline;gap:8px;padding:10px;margin:6px 0;border:1px solid var(--stroke);border-radius:7px;cursor:pointer;background:#151c26}
+.practice-option input{flex:none;margin:0;accent-color:#dfbd81}
+.practice-option span{font-weight:700;color:var(--gold)}
+#practiceFeedback{font-weight:600;color:#f1d6a5}
+.score-study{margin:12px 0}
+.study-result{border-top:1px solid var(--stroke);padding:6px 0;font-size:13px;gap:4px 9px}
+.study-result>span{color:#c1c7d0}
+.study-result>strong{overflow-wrap:anywhere}
+.study-result .plain{min-height:28px;padding:3px 7px;font-size:12px}
+@media(max-width:580px){
+  .players-strip{gap:7px;margin:9px 0 12px}.player-links{margin-left:0}
+  .player-seat{padding-right:6px}.seat-action{margin-left:1px}
+  .book-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-choices{grid-template-columns:1fr}.player-choice{min-height:42px}
+  .player-seats{max-width:100%}.player-seat{max-width:100%}
+}

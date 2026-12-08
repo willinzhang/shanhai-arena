@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#182438"><title>封神攻城 · 商周攻城战</title>
+<style>/*SIEGE_STYLE*/</style>
+</head>
+<body>
+<main class="siege-shell">
+<section id="siegeSetup" class="screen muster" aria-labelledby="musterTitle">
+<nav class="muster-nav" aria-label="攻城导航"><a href="{{HOME_URL}}" class="nav-link"><span aria-hidden="true">‹</span> 游戏入口</a><button id="siegeHistory" type="button" class="nav-link">上次战报</button></nav>
+<div class="muster-grid">
+<div class="war-poster">
+<img class="poster-art" src="{{ASSET:siege-muster.webp}}" alt="哪吒率军迎战，商周两座城池相望">
+<div class="poster-caption"><span class="red-seal" aria-hidden="true">封<br>神</span><div><p class="poster-kicker">商 周 攻 城 战</p><h1 id="musterTitle">封神攻城</h1></div></div>
+</div>
+<div class="muster-card">
+<h2 class="scroll-title"><span>点兵出征</span></h2>
+<p class="muster-intro">答对题目派兵攻城，攻破敌方城门获胜。</p>
+<div class="deployment">
+<label class="mode-choice" for="siegeMode">对战模式<select id="siegeMode"><option value="solo">单人 · 对战电脑</option><option value="duo">双人 · 同屏对战</option><option value="online">双人 · 联网对战</option></select></label>
+<label for="siegeDuration">本局时长（秒）<input id="siegeDuration" type="number" inputmode="numeric" value="90" min="30" max="1800" step="1" list="siegeTimes" required></label>
+<datalist id="siegeTimes"><option value="60">1 分钟</option><option value="90">1 分 30 秒</option><option value="180">3 分钟</option><option value="300">5 分钟</option></datalist>
+<label for="siegeGateHp">双方城门血量<input id="siegeGateHp" type="number" inputmode="numeric" value="360" min="1" max="9999" step="1" list="siegeGatePresets" required></label>
+<datalist id="siegeGatePresets"><option value="360"></option><option value="720"></option><option value="1200"></option><option value="2400"></option></datalist>
+<label for="siegeAnswersPerSkill">每次技能所需答对题数<input id="siegeAnswersPerSkill" type="number" inputmode="numeric" value="6" min="1" max="99" step="1" required></label>
+<label class="cpu-option" for="siegeLevel">电脑难度<select id="siegeLevel"><option value="easy">简单 · 约答对六成</option><option value="normal">普通 · 约答对八成</option><option value="hard">困难 · 约答对九成</option></select></label>
+<label class="cpu-option" for="siegePace">电脑每题用时（秒）<input type="number" id="siegePace" min="2" max="60" step="1" value="12" inputmode="numeric" required></label>
+<label for="siegeGrade">出题年级<select id="siegeGrade"><option value="">全部年级</option><option>三年级</option><option>四年级</option><option>五年级</option><option>六年级</option><option selected>七年级</option></select></label>
+<label for="siegeSubject">出题科目<select id="siegeSubject"><option selected>英语</option><option>数学</option><option>语文</option></select></label>
+</div>
+<div id="siegeRoomSetup" hidden><label for="siegeRoomCode">房间号</label> <input id="siegeRoomCode" inputmode="numeric" maxlength="6" placeholder="留空创建，或输入六位房间号"><p id="siegeRoomStatus" role="status"></p><button id="siegeRoomCancel" type="button" hidden>取消等候</button></div>
+<details id="siegeMediaSetup"><summary>听力、口语与朗读</summary><fieldset id="siegeMediaChoices"><legend>加入本局题库</legend></fieldset><small id="siegeMediaHint"></small> <a id="siegeTeacher" href="siege-teacher.html">教师加题</a></details>
+<details id="siegeFormatSetup"><summary>题型与布局</summary><div id="siegeFormatHome"><div id="siegeFormatFields" class="deployment">
+<label for="siegeType0">商军题型<select id="siegeType0"></select></label>
+<label for="siegeType1">周军题型<select id="siegeType1"></select></label>
+<label for="siegeArrangement">答题区排列<select id="siegeArrangement"><option value="auto">随屏幕排列</option><option value="columns">左右并排</option><option value="rows">上下排列</option></select></label>
+</div></div></details>
+<p id="siegeCommanderSummary" hidden></p><p id="siegeStartError" class="start-error" role="status"></p>
+<span id="activeSiegePack" hidden></span><button id="siegeStart" class="action-primary" type="button">擂鼓出征 <span aria-hidden="true">›</span></button>
+<details id="siegeHelp"><summary>玩法与按键</summary><div>倒计时结束时，城门耐久高的一方获胜。答对派步兵，每累计 3 题改派攻城车，累计答对开局设定的题数，即可获得一次主将技能，点击释放。答错保留进度。</div><div>商军用 A / S / D / F 答题，Q 放技能。周军用 J / K / L / 分号键答题，U 放技能。Esc 暂停。手柄在点兵页按 △ 开始双人对战，四个面键答题，肩键放技能。</div></details>
+</div>
+</div></section>
+
+<section id="siegeBattle" class="screen battle" aria-label="商周攻城战" hidden>
+<header class="battle-nav"><b>封神攻城</b><span id="siegeNetStatus" role="status"></span><nav aria-label="战场操作"><button id="siegeFormats" type="button" aria-haspopup="dialog">题型与布局</button><button id="siegeSound" type="button">音效</button><button id="siegePause" type="button">暂停</button><button id="siegeQuit" type="button">退出</button></nav></header>
+<div class="field-frame">
+<div class="battle-status">
+<div class="army-hp shang"><span class="side-seal" aria-hidden="true">商</span><div class="hp-track"><progress id="siegeHp0" aria-label="商军城门耐久" value="0"></progress><span id="siegeHpText0"></span></div></div>
+<time class="battle-clock" id="siegeClock" aria-label="剩余时间"></time>
+<div class="army-hp zhou"><span class="side-seal" aria-hidden="true">周</span><div class="hp-track"><progress id="siegeHp1" aria-label="周军城门耐久" value="0"></progress><span id="siegeHpText1"></span></div></div>
+</div>
+<div class="field-stage"><canvas id="siegeField" width="1280" height="280" aria-label="商军和周军的攻城战场"></canvas></div>
+</div>
+<div class="armies">
+<section class="army-panel shang" aria-labelledby="shangTitle">
+<div class="army-heading"><div class="commander-face face-shang" aria-hidden="true"></div><h2 id="shangTitle">商军</h2><div class="skill-group"><span id="siegeCharge0" class="charge" aria-label="商军技能蓄力"></span><button class="skill" id="siegeSkill0" type="button" disabled>释放技能</button></div></div>
+<p id="siegeCount0" class="army-count"></p><div id="siegeQuiz0" class="quiz-slot"></div></section>
+<section class="army-panel zhou" aria-labelledby="zhouTitle">
+<div class="army-heading"><div class="commander-face face-zhou" aria-hidden="true"></div><h2 id="zhouTitle">周军</h2><div class="skill-group"><span id="siegeCharge1" class="charge" aria-label="周军技能蓄力"></span><button class="skill" id="siegeSkill1" type="button" disabled>释放技能</button></div></div>
+<p id="siegeCount1" class="army-count"></p><div id="siegeQuiz1" class="quiz-slot"></div></section>
+</div>
+<div id="siegeCutin" role="img" hidden><canvas class="cast-trail" aria-hidden="true"></canvas></div>
+</section>
+
+<section id="siegeResult" class="screen result" aria-labelledby="siegeWinner" hidden>
+<nav class="muster-nav" aria-label="战后导航"><a href="{{HOME_URL}}" class="nav-link"><span aria-hidden="true">‹</span> 游戏入口</a></nav>
+<div class="result-card"><p class="result-kicker">商 周 战 报</p><h1 id="siegeWinner"></h1><div id="siegeSummary" class="battle-summary"></div><div class="result-actions"><button id="siegeReplay" class="action-primary" type="button">再战一场</button><button id="siegeToSetup" class="action-secondary" type="button">返回点兵</button></div><div id="siegeReview" class="battle-review"></div></div>
+</section>
+</main>
+<dialog id="siegeFormatDialog" aria-labelledby="siegeFormatTitle">
+<h2 id="siegeFormatTitle">题型与布局</h2><div id="siegeDialogFields"></div>
+<form method="dialog"><button value="cancel" class="action-secondary">取消</button><button value="apply" class="action-primary">应用</button></form>
+</dialog>
+<script>/*SIEGE_SCRIPT*/</script>
+</body></html>

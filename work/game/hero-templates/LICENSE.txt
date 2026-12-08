@@ -1,0 +1,9 @@
+CC0 1.0 Universal
+
+To the extent possible under law, the authors waive their copyright and related
+rights in the Qinglan and Yunji example configurations, and in the original
+procedural hero artwork and poses drawn by drawActor in hero-packs.js. The
+examples contain no external image files. This dedication applies to these
+template materials only. User-supplied replacement artwork retains its own license.
+
+Public-domain dedication: https://creativecommons.org/publicdomain/zero/1.0/

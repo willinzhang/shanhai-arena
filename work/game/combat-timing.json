@@ -1,0 +1,21 @@
+{
+  "normal": [
+    {"duration":660,"times":[224],"stops":[115]},
+    {"duration":1140,"attackDuration":740,"times":[255,405],"stops":[65,165]},
+    {"duration":1400,"attackDuration":800,"times":[400],"stops":[215]}
+  ],
+  "reaction":{"gravity":2280,"speeds":[260,350,560],"bounceRatio":0.43,"holdMs":115,"wakeMs":155},
+  "super": {
+    "wukong":{"duration":3184,"times":[810,1080,1370,2430]},
+    "guanyu":{"duration":3184,"times":[1020,2340]},
+    "bajie":{"duration":2380,"times":[640,1080,1740]},
+    "shaseng":{"duration":2450,"times":[610,1020,1360,1880]},
+    "tangseng":{"duration":2700,"times":[720,1330,2010]},
+    "wusong":{"duration":2250,"times":[510,870,1180,1650]},
+    "linchong":{"duration":2300,"times":[555,930,1350,1730]},
+    "zhaoyun":{"duration":2350,"times":[535,835,1180,1735]}
+  },
+  "compact":{"superFreeze":160,"slowFactor":2},
+  "superFreeze":380,"koStampDelay":120,"superStop":65,"superFinal":320,"counterExtra":65,
+  "normalKO":400,"superKO":400,"slowTail":320,"slowFactor":4
+}
