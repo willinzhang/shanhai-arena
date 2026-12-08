@@ -1,0 +1,73 @@
+<!doctype html>
+<html data-static-demo lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141c38">
+<title>选择游戏 · 山海斗场与封神攻城</title>
+<style>
+*{box-sizing:border-box}
+html{min-height:100%;background:#10172f}
+body{min-height:100dvh;margin:0;display:grid;place-items:center;color:#fff1bd;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 50% 32%,#35405e 0,#1c2647 53%,#0b1126 100%)}
+main{width:min(100%,176.6svh,1720px);margin:auto;background:#17213e;isolation:isolate}
+h1{margin:0}
+h1 img,footer img{display:block;width:100%;height:auto}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:.8%;background:linear-gradient(#1c2443,#18213b)}
+.choice{position:relative;display:block;outline-offset:-7px;touch-action:manipulation;border-radius:9%;transition:filter .16s,transform .16s}
+.choice img{display:block;width:100%;height:auto;border-radius:inherit}
+.choice:focus-visible{z-index:1;outline:4px solid #fff6c6;filter:brightness(1.1)}
+@media(hover:hover){.choice:hover{filter:brightness(1.065);transform:translateY(-2px)}}
+.choice:active{filter:brightness(.94)}
+@media(max-width:680px) and (orientation:portrait){
+ main{width:min(100%,calc((100svh - 48px) * .53));min-width:min(100%,290px);padding:10px 0 max(10px,env(safe-area-inset-bottom));background:transparent}
+ h1 img{width:100%;height:clamp(42px,7svh,62px);object-fit:cover;object-position:center}
+ .choices{grid-template-columns:1fr;gap:5px;padding:3px 7px;background:transparent}
+ footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){.choice{transition:none}}
+.content-tools{display:flex;justify-content:center;gap:20px}.teacher-entry{display:block;width:fit-content;margin:8px 0;color:#e7cf99;font-size:15px;padding:4px 14px}.teacher-entry[hidden]{display:none}.demo-media{padding:8px clamp(12px,4vw,48px) 22px;color:#ffe7b3;text-align:center}
+.demo-media summary{width:fit-content;margin:auto;cursor:pointer;padding:8px 16px}
+.demo-stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:12px auto 20px}
+.demo-stills figure{margin:0}.demo-stills img,.demo-media video{display:block;width:100%;height:auto;border-radius:6px}
+.demo-stills figcaption{padding:6px}.demo-media video{max-width:850px;margin:auto}
+</style>
+</head>
+<body>
+<main>
+<h1><img src="assets/02ae7c3dd496f1d7311558962f1db2d7b6aa3d5210c16ee516444fdfbb6f0582.webp" alt="选择游戏"></h1>
+<nav class="choices" aria-label="游戏入口">
+<a class="choice" href="arena.html"><img src="assets/099e73e04d8985f5a744ec956172dfaf1699f02cf6132c98c46b237e2bc9e684.webp" width="823" height="774" alt="山海斗场，答题擂台，进入擂台"></a>
+<a class="choice" href="siege.html"><img src="assets/2d695ef0622c7bff1555cb1cc706f9daa77ae2322b1cc5301d6b12925345b369.webp" width="823" height="774" alt="封神攻城，商周攻城战，进入攻城"></a>
+</nav>
+<nav class="content-tools" aria-label="内容管理"><a class="teacher-entry" href="hero-workshop.html">角色工坊</a><a id="teacherEntry" hidden class="teacher-entry" href="teacher.html">教师管理</a></nav>
+<footer aria-hidden="true"><img src="assets/b737e5e7a5fac1dff4d461180e10d52be6c9e3160cac32c7d4980b4c40ee1432.webp" alt=""></footer>
+<section class="demo-media" aria-label="游戏实录">
+  <details id="gameplay">
+    <summary>实机截图与视频</summary>
+    <div class="demo-stills">
+      <figure><img src="media/arena.webp" alt="山海斗场同屏答题和擂台交手" width="1280" height="800" loading="lazy"><figcaption>山海斗场 · 答题出招</figcaption></figure>
+      <figure><img src="media/siege.webp" alt="封神攻城的商周战场与双方答题区" width="1280" height="800" loading="lazy"><figcaption>封神攻城 · 答题出兵</figcaption></figure>
+    </div>
+    <video controls playsinline preload="none" poster="media/arena.webp" width="1024" height="640" aria-label="两款游戏实机演示">
+      <source src="media/gameplay.webm" type="video/webm">
+      <a href="media/gameplay.webm">下载实机演示</a>
+    </video>
+  </details>
+</section>
+<script>
+function openGameplayPreview() {
+  if(location.hash==='#gameplay'){
+    const panel=document.getElementById('gameplay');
+    panel.open=true;panel.scrollIntoView();
+  }
+}
+window.addEventListener('load',openGameplayPreview);
+window.addEventListener('hashchange',openGameplayPreview);
+</script>
+
+</main>
+<script>
+const teacherEntry=document.getElementById('teacherEntry');
+if(location.protocol==='file:' || document.documentElement.hasAttribute('data-static-demo'))teacherEntry.hidden=false;
+else fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(info=>{teacherEntry.hidden=!info.host}).catch(()=>{});
+</script></body>
+</html>
