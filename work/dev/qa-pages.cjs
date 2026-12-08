@@ -21,6 +21,7 @@ async function main() {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(el => el.decode());
     }
+    await page.locator('video').scrollIntoViewIfNeeded();
     await page.locator('video').evaluate(v => { v.muted = true; return v.play(); });
     await page.waitForFunction(() => document.querySelector('video').currentTime > 0.2);
     await page.locator('video').evaluate(v => v.pause());

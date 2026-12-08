@@ -24,7 +24,8 @@ CREDENTIALS = [
 def check_member(name, data):
     path = PurePosixPath(name)
     if (path.is_absolute() or '..' in path.parts or '\\' in name or DENIED_PARTS.intersection(path.parts)
-            or path.suffix.lower() in DENIED_EXTENSIONS or '.sqlite' in path.name or path.name.startswith('.env.')
+            or (path.suffix.lower() in DENIED_EXTENSIONS and name != 'docs/media/gameplay.mp4')
+            or '.sqlite' in path.name or path.name.startswith('.env.')
             or data.startswith(b'SQLite format 3\x00')):
         raise ValueError(f'不应导出此文件：{name}')
     if any(pattern.search(data) for pattern in CREDENTIALS):

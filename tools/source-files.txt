@@ -4,7 +4,7 @@ THIRD_PARTY.md
 .gitignore
 docs/play-online.svg
 docs/media/*.webp
-docs/media/gameplay.webm
+docs/media/gameplay.mp4
 tools/pages-gallery.html
 tools/build_pages.py
 tools/export_source.py
