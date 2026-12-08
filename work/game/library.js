@@ -1,4 +1,4 @@
-const localMode=location.protocol==='file:';
+const localMode=usesLocalContent();
 const storageKey='shanhai-questions-v3';
 const flatten=banks=>banks.flatMap(b=>b.items.map(q=>({id:q.id,subject:b.subject,grade:b.grade,unit:b.name,q:q.q,options:q.options,answer:q.answer})));
 let questions=DEFAULT_QUESTIONS.slice(),revision=0,libSubject='全部',pageIndex=0,saving=false;

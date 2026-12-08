@@ -46,3 +46,4 @@ venv/
 !/work/dev/qa-siege-online-room.cjs
 !/work/dev/qa-siege-media-room.cjs
 !/work/dev/qa-hero-packs.cjs
+!/work/dev/qa-pages.cjs

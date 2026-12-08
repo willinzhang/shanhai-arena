@@ -1,5 +1,8 @@
 // The teacher page writes one revision; each new game reads the published selection.
 const teachingStorageKey='shanhai-teaching-v1';
+function usesLocalContent(){
+  return location.protocol==='file:' || document.documentElement.hasAttribute('data-static-demo');
+}
 function initialTeachingState(){
   const config=()=>({pack:'',only:false,types:['choice','spelling']});
   return {packs:[],games:{arena:config(),siege:config()}};
@@ -14,7 +17,7 @@ function localPolicy(game){
     questions:(pack?.questions||[]).map(r=>({...r,id:'pack/'+pack.id+'/'+r.id}))};
 }
 async function gamePolicy(game){
-  if(location.protocol==='file:')return localPolicy(game);
+  if(usesLocalContent())return localPolicy(game);
   const res=await fetch(game==='siege'?'/api/siege/content':'/api/content/arena',{cache:'no-store'});
   if(!res.ok)throw Error('无法读取本局题包，请刷新后重试');
   return res.json();

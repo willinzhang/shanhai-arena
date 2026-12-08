@@ -16,6 +16,7 @@ const siegeLobby=(()=>{
     choices.querySelectorAll('label').forEach(el=>el.remove());
     const types=[...new Set(rows().map(r=>r.type))];
     for(const type of types){
+      if(document.documentElement.hasAttribute('data-static-demo')&&!available(type))continue;
       const label=document.createElement('label'),box=document.createElement('input');
       box.type='checkbox';box.value=type;box.disabled=!available(type);box.checked=!box.disabled&&selected.has(type);
       box.onchange=()=>{
@@ -26,20 +27,21 @@ const siegeLobby=(()=>{
       label.append(box,' '+siegeQuiz.labels[type]);choices.append(label);
     }
     const hint=$('#siegeMediaHint');
-    if($('#siegeMode').value==='duo')hint.textContent='双人同屏只出普通题。听说题可在单人或双设备联网时开启。';
+    if(document.documentElement.hasAttribute('data-static-demo'))hint.textContent=$('#siegeMode').value==='duo'?'双人同屏使用普通题。':'单人模式支持普通题和内置听力题。';
+    else if($('#siegeMode').value==='duo')hint.textContent='双人同屏只出普通题。听说题可在单人或双设备联网时开启。';
     else if(!types.length)hint.textContent='当前科目和年级没有听说题。';
     else if(typeof SIEGE_OFFLINE_LISTENING!=='undefined'&&$('#siegeMode').value==='solo')hint.textContent='听力可离线作答。麦克风题请从已配置语音评分的服务地址进入。';
     else if(!service)hint.textContent='请从游戏服务地址进入听说题。';
     else if(!voice)hint.textContent='服务器尚未启用语音评分。听力只需播放声音。';
     else if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)hint.textContent='麦克风需要 HTTPS 或本机地址。';
     else hint.textContent='播放、录音和评分时暂停战斗计时。';
-    $('#siegeTeacher').hidden=location.protocol==='file:';
+    $('#siegeTeacher').hidden=usesLocalContent();
     const online=$('#siegeMode').value==='online';
     $('#siegeRoomSetup').hidden=!online;
     $('#siegeStart').textContent=online?($('#siegeRoomCode').value.trim()?'加入房间':'创建房间'):'擂鼓出征 ›';
   }
   async function refresh(){
-    if(location.protocol==='file:')return;
+    if(usesLocalContent())return;
     if(loading)return loading;
     loading=(async()=>{
       try{

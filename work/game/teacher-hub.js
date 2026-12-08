@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),offline=location.protocol==='file:';
+const $=s=>document.querySelector(s),offline=usesLocalContent();
 const SUBJECTS=['语文','数学','英语'],singleWordPattern=/^[a-z]{2,}$/i,errorText=e=>e.message;
 const gameNames={arena:'山海斗场',siege:'封神攻城'};
 let current=null,draft=null,busy=false,skippedRows=0;

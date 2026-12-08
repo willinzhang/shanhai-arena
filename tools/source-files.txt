@@ -2,6 +2,11 @@ README.md
 LICENSE
 THIRD_PARTY.md
 .gitignore
+docs/play-online.svg
+docs/media/*.webp
+docs/media/gameplay.webm
+tools/pages-gallery.html
+tools/build_pages.py
 tools/export_source.py
 tools/source-files.txt
 third-party/word-arena.LICENSE
@@ -134,3 +139,4 @@ work/dev/qa-siege-online-room.cjs
 work/dev/siege-online-room-test.py
 work/dev/qa-siege-media-room.cjs
 work/dev/qa-hero-packs.cjs
+work/dev/qa-pages.cjs

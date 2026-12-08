@@ -263,7 +263,7 @@ const siegeMedia = (() => {
       } catch (error) { failed(error); }
     }
     async function getVerdict(index, signal) {
-      if (listening && mode === 'solo' && location.protocol === 'file:') {
+      if (listening && mode === 'solo' && usesLocalContent()) {
         const record = typeof SIEGE_OFFLINE_LISTENING !== 'undefined' && SIEGE_OFFLINE_LISTENING[item.id];
         if (!record || !item.choices.includes(record.answer)) return {verdict: 'retry', feedback: '本地缺少此题的答案，请换普通题。'};
         return {verdict: item.choices[index] === record.answer ? 'correct' : 'incorrect', answer: record.answer, script: record.script};

@@ -24,7 +24,12 @@ h1 img,footer img{display:block;width:100%;height:auto}
  footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){.choice{transition:none}}
-.content-tools{display:flex;justify-content:center;gap:20px}.teacher-entry{display:block;width:fit-content;margin:8px 0;color:#e7cf99;font-size:15px;padding:4px 14px}.teacher-entry[hidden]{display:none}</style>
+.content-tools{display:flex;justify-content:center;gap:20px}.teacher-entry{display:block;width:fit-content;margin:8px 0;color:#e7cf99;font-size:15px;padding:4px 14px}.teacher-entry[hidden]{display:none}.demo-media{padding:8px clamp(12px,4vw,48px) 22px;color:#ffe7b3;text-align:center}
+.demo-media summary{width:fit-content;margin:auto;cursor:pointer;padding:8px 16px}
+.demo-stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:12px auto 20px}
+.demo-stills figure{margin:0}.demo-stills img,.demo-media video{display:block;width:100%;height:auto;border-radius:6px}
+.demo-stills figcaption{padding:6px}.demo-media video{max-width:850px;margin:auto}
+</style>
 </head>
 <body>
 <main>
@@ -35,10 +40,11 @@ h1 img,footer img{display:block;width:100%;height:auto}
 </nav>
 <nav class="content-tools" aria-label="内容管理"><a class="teacher-entry" href="{{HERO_URL}}">角色工坊</a><a id="teacherEntry" hidden class="teacher-entry" href="{{TEACHER_URL}}">教师管理</a></nav>
 <footer aria-hidden="true"><img src="{{ASSET:portal-foot.webp}}" alt=""></footer>
+<!--DEMO_GALLERY-->
 </main>
 <script>
 const teacherEntry=document.getElementById('teacherEntry');
-if(location.protocol==='file:')teacherEntry.hidden=false;
+if(location.protocol==='file:' || document.documentElement.hasAttribute('data-static-demo'))teacherEntry.hidden=false;
 else fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(info=>{teacherEntry.hidden=!info.host}).catch(()=>{});
 </script></body>
 </html>

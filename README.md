@@ -1,6 +1,29 @@
 # 山海斗场 · 封神攻城
 
+[![在线试玩](docs/play-online.svg)](https://willinzhang.github.io/shanhai-arena/)
+
+直接在浏览器里玩山海斗场或封神攻城，支持单人挑战电脑和双人同屏。
+
+
 一套在浏览器中玩的课堂答题游戏。山海斗场把答题变成擂台对战，封神攻城让学生用答题推进战场。大厅提供教师管理、普通题包、角色工坊与攻城媒体题入口。
+
+### 大招实机截图
+
+| 孙悟空 · 大圣擎天 | 关羽 · 青龙偃月 |
+| --- | --- |
+| [![孙悟空的大圣擎天](docs/media/wukong-super.webp)](docs/media/wukong-super.webp) | [![关羽的青龙偃月](docs/media/guanyu-super.webp)](docs/media/guanyu-super.webp) |
+
+| 闻仲 · 九天神雷 | 哪吒 · 混天绫 |
+| --- | --- |
+| [![闻仲释放九天神雷](docs/media/wenzhong-super.webp)](docs/media/wenzhong-super.webp) | [![哪吒释放混天绫](docs/media/nezha-super.webp)](docs/media/nezha-super.webp) |
+
+### 对战画面
+
+| 山海斗场 · 答题出招 | 封神攻城 · 答题出兵 |
+| --- | --- |
+| ![山海斗场实机截图](docs/media/arena.webp) | ![封神攻城实机截图](docs/media/siege.webp) |
+
+[▶ 播放 12 秒实机演示](https://willinzhang.github.io/shanhai-arena/#gameplay)
 
 ## 运行两款游戏
 
@@ -37,6 +60,10 @@ npm ci --prefix work/dev
 node work/dev/qa-siege-teacher.cjs
 node work/dev/teacher-packs-test.cjs
 ```
+
+## 构建静态试玩站
+
+运行 `python3 tools/build_pages.py outputs/pages`，把生成的文件部署到静态服务器即可。GitHub Pages 使用本仓库的 `gh-pages` 分支。试玩站的题库和角色保存在访问者自己的浏览器中。
 
 ## 导出可独立构建的源码包
 

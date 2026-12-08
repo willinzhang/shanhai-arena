@@ -78,7 +78,7 @@ async function siegeBank(roomPolicy=null,online=false){
   const policy=roomPolicy||await gamePolicy('siege');
   let base=DEFAULT_QUESTIONS;
   if(!policy.only&&!online){
-    if(location.protocol==='file:')base=siegeRead('shanhai-questions-v3',{}).questions??base;
+    if(usesLocalContent())base=siegeRead('shanhai-questions-v3',{}).questions??base;
     else{
       const info=await fetch('/api/info',{cache:'no-store'});
       if(!info.ok)throw Error('题库连接失败，请重试');
@@ -386,7 +386,7 @@ async function siegeStart(){
       if(!siegeGateInput.checkValidity())throw Error('城门血量可设为 1 到 9999，请输入整数。');
       if(!siegeSkillInput.checkValidity())throw Error('每次技能所需答对题数可设为 1 到 99，请输入整数。');
     }
-    if(online&&location.protocol==='file:')throw Error('请通过游戏服务地址创建或加入房间。');
+    if(online&&usesLocalContent())throw Error('请通过游戏服务地址创建或加入房间。');
     if(joining&&!/^\d{6}$/.test(code))throw Error('请输入六位房间号。');
     let [bank]=await Promise.all([siegeBank(null,online),siegeLobby.refresh()]);
     let desired=siegeTypeInputs.map((el,i)=>el.options.length===1?siegeStoredTypes()[i]:el.value);
