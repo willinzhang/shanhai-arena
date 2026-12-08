@@ -8627,7 +8627,7 @@ async function page(v){
   if(view!==v)return;
   if(v==='library')listBanks();else if(net.enabled&&net.state){paintNet(net.state,true)}else if(phase==='lobby')lobbyCounts();else if(phase==='between'||phase==='finished')roundDialog();
 }
-$('#arenaNav').onclick=$('#return').onclick=()=>page('arena');$('#libraryNav').onclick=()=>page('library');$('.brand').onclick=e=>{e.preventDefault();page('arena')};
+$('#arenaNav').onclick=$('#return').onclick=()=>page('arena');$('#libraryNav').onclick=()=>page('library');if(!document.documentElement.hasAttribute('data-static-demo'))$('.brand').onclick=e=>{e.preventDefault();page('arena')};
 let previewRoster=null;
 function restorePreviewRoster(){
   if(!previewRoster)return;
