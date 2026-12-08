@@ -29,6 +29,7 @@ async function main() {
     for (const mode of ['solo', 'duo']) {
       await page.goto(base.href);
       await page.locator('a[href="arena.html"]').click();
+      await page.waitForURL(new URL('arena.html', base).href, {waitUntil: 'domcontentloaded'});
       await page.waitForFunction(() => typeof ready !== 'undefined' && ready);
       if (mode === 'duo') await page.click('#switchLocal');
       assert.equal(await page.evaluate(() => solo), mode === 'solo');
@@ -45,6 +46,7 @@ async function main() {
       console.log('Arena', mode, 'accepted answer');
       await page.goto(base.href);
       await page.locator('a[href="siege.html"]').click();
+      await page.waitForURL(new URL('siege.html', base).href, {waitUntil: 'domcontentloaded'});
       assert.deepEqual(await page.locator('#siegeMode option').evaluateAll(els => els.map(el => el.value)), ['solo', 'duo']);
       await page.selectOption('#siegeMode', mode);
       await page.selectOption('#siegeSubject','数学');

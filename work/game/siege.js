@@ -456,6 +456,7 @@ async function siegeStart(){
   }
 }
 $('#siegeStart').onclick=siegeStart;
+$('#siegeStart').disabled=false;
 $('#siegePause').onclick=siegePause;
 $('#siegeQuit').onclick=siegeExit;
 $('#siegeReplay').onclick=()=>{if(siegeOnlineMode||(!siegeMatch&&$('#siegeMode').value==='online')){siegeExit();$('#siegeRoomCode').value='';siegeModeOptions()}else siegeStart()};
